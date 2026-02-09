@@ -1,0 +1,50 @@
+<% content_for(:title, "#{@protocol.name} RFCs - RFC Viewer") %>
+
+<div class="w-full max-w-5xl mx-auto">
+  <nav class="mb-6 text-sm text-slate-500">
+    <%= link_to "Home", root_path, class: "hover:text-blue-600" %>
+    <span class="mx-2">/</span>
+    <span class="text-slate-800 font-medium"><%= @protocol.name %></span>
+  </nav>
+
+  <div class="mb-8">
+    <h1 class="text-3xl font-bold text-slate-800 mb-2"><%= @protocol.name %> Protocol RFCs</h1>
+    <p class="text-slate-600 text-lg"><%= @protocol.description %></p>
+    <p class="text-slate-500 text-sm mt-2">
+      <%= @rfcs.size %> documents &middot;
+      <%= @rfcs.minimum(:year) %>&ndash;<%= @rfcs.maximum(:year) %>
+    </p>
+  </div>
+
+  <div class="bg-white rounded-xl shadow-md border border-slate-200 overflow-hidden">
+    <table class="w-full">
+      <thead class="bg-slate-50 border-b border-slate-200">
+        <tr>
+          <th class="text-left px-6 py-4 text-sm font-semibold text-slate-600">RFC</th>
+          <th class="text-left px-6 py-4 text-sm font-semibold text-slate-600">Title</th>
+          <th class="text-left px-6 py-4 text-sm font-semibold text-slate-600 hidden md:table-cell">Year</th>
+          <th class="text-left px-6 py-4 text-sm font-semibold text-slate-600 hidden lg:table-cell">Status</th>
+          <th class="px-6 py-4"></th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-slate-100">
+        <% @rfcs.each do |rfc| %>
+          <tr class="hover:bg-slate-50 transition-colors">
+            <td class="px-6 py-4">
+              <span class="font-mono font-semibold text-blue-600"><%= rfc.display_name %></span>
+            </td>
+            <td class="px-6 py-4 text-slate-800"><%= rfc.title %></td>
+            <td class="px-6 py-4 text-slate-500 hidden md:table-cell"><%= rfc.year %></td>
+            <td class="px-6 py-4 hidden lg:table-cell">
+              <%= render partial: "rfcs/status_badge", locals: { status: rfc.status } %>
+            </td>
+            <td class="px-6 py-4 text-right">
+              <%= link_to "View", protocol_rfc_path(@protocol, rfc.number),
+                    class: "text-blue-600 hover:text-blue-800 font-medium text-sm" %>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+</div>

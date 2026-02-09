@@ -1,0 +1,23 @@
+rfc_768:
+  protocol: udp
+  number: 768
+  title: User Datagram Protocol
+  year: 1980
+  status: Internet Standard
+  description: The original UDP specification.
+
+rfc_8085:
+  protocol: udp
+  number: 8085
+  title: UDP Usage Guidelines
+  year: 2017
+  status: BCP
+  description: Guidelines for safe UDP usage.
+
+rfc_9000:
+  protocol: quic
+  number: 9000
+  title: "QUIC: A UDP-Based Multiplexed and Secure Transport"
+  year: 2021
+  status: Proposed Standard
+  description: Core QUIC transport specification.

@@ -1,0 +1,17 @@
+<%
+  badge_classes = case status
+  when "Internet Standard"
+    "bg-green-100 text-green-800"
+  when "Proposed Standard"
+    "bg-yellow-100 text-yellow-800"
+  when "Informational"
+    "bg-slate-100 text-slate-700"
+  when "BCP"
+    "bg-purple-100 text-purple-800"
+  else
+    "bg-slate-100 text-slate-700"
+  end
+%>
+<span class="inline-block text-xs font-semibold px-2.5 py-1 rounded-full <%= badge_classes %>">
+  <%= status %>
+</span>

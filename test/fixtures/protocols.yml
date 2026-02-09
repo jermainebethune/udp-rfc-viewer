@@ -1,0 +1,11 @@
+udp:
+  name: UDP
+  slug: udp
+  description: The User Datagram Protocol
+  rfc_count: 2
+
+quic:
+  name: QUIC
+  slug: quic
+  description: QUIC transport protocol
+  rfc_count: 1

@@ -1,0 +1,76 @@
+<% content_for(:title, "RFC #{@rfc.number} - #{@rfc.title}") %>
+
+<div class="w-full max-w-3xl mx-auto">
+  <nav class="mb-6 text-sm text-slate-500">
+    <%= link_to "Home", root_path, class: "hover:text-blue-600" %>
+    <span class="mx-2">/</span>
+    <%= link_to @protocol.name, protocol_path(@protocol), class: "hover:text-blue-600" %>
+    <span class="mx-2">/</span>
+    <span class="text-slate-800 font-medium">RFC <%= @rfc.number %></span>
+  </nav>
+
+  <div class="bg-white rounded-xl shadow-md border border-slate-200 p-8">
+    <div class="mb-6">
+      <div class="flex items-start justify-between flex-wrap gap-4">
+        <div>
+          <p class="text-sm font-medium text-blue-600 mb-1"><%= @protocol.name %> Protocol</p>
+          <h1 class="text-2xl font-bold text-slate-800">RFC <%= @rfc.number %></h1>
+        </div>
+        <%= render partial: "rfcs/status_badge", locals: { status: @rfc.status } %>
+      </div>
+      <h2 class="text-xl text-slate-700 mt-2"><%= @rfc.title %></h2>
+    </div>
+
+    <hr class="border-slate-200 mb-6">
+
+    <dl class="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-4 mb-8">
+      <div>
+        <dt class="text-sm font-medium text-slate-500">RFC Number</dt>
+        <dd class="text-slate-800 font-mono"><%= @rfc.number %></dd>
+      </div>
+      <div>
+        <dt class="text-sm font-medium text-slate-500">Published</dt>
+        <dd class="text-slate-800"><%= @rfc.year %></dd>
+      </div>
+      <div>
+        <dt class="text-sm font-medium text-slate-500">Status</dt>
+        <dd class="text-slate-800"><%= @rfc.status %></dd>
+      </div>
+      <div>
+        <dt class="text-sm font-medium text-slate-500">Protocol</dt>
+        <dd class="text-slate-800"><%= @protocol.name %></dd>
+      </div>
+    </dl>
+
+    <% if @rfc.description.present? %>
+      <div class="mb-8">
+        <h3 class="text-sm font-medium text-slate-500 mb-2">Description</h3>
+        <p class="text-slate-700 leading-relaxed"><%= @rfc.description %></p>
+      </div>
+    <% end %>
+
+    <div class="flex flex-wrap gap-4">
+      <%= link_to @rfc.ietf_url, target: "_blank", rel: "noopener noreferrer",
+            class: "inline-flex items-center gap-2 bg-blue-600 text-white px-5 py-2.5 rounded-lg font-medium hover:bg-blue-700 transition-colors" do %>
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+        </svg>
+        Read Full RFC
+      <% end %>
+
+      <%= link_to @rfc.datatracker_url, target: "_blank", rel: "noopener noreferrer",
+            class: "inline-flex items-center gap-2 bg-white text-slate-700 px-5 py-2.5 rounded-lg font-medium border border-slate-300 hover:bg-slate-50 transition-colors" do %>
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+        </svg>
+        IETF Datatracker
+      <% end %>
+    </div>
+  </div>
+
+  <div class="mt-6 text-center">
+    <%= link_to "&larr; Back to #{@protocol.name} RFCs".html_safe,
+          protocol_path(@protocol),
+          class: "text-blue-600 hover:text-blue-800 font-medium" %>
+  </div>
+</div>
