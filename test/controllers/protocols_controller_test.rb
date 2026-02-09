@@ -4,7 +4,7 @@ class ProtocolsControllerTest < ActionDispatch::IntegrationTest
   test "index renders successfully" do
     get protocols_url
     assert_response :success
-    assert_select "h1", /UDP.*QUIC/
+    assert_select "h1", /RFC Viewer/
   end
 
   test "root renders index" do
